@@ -6,11 +6,12 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/next.mjs dev",
-    "build": "prisma generate && next build --webpack",
+    "build": "npm run prisma:generate && npx --yes --package=node@22.12.0 -- node ./node_modules/next/dist/bin/next build --webpack",
     "start": "node scripts/next.mjs start",
+    "prisma:generate": "npx --yes --package=node@22.12.0 -- node ./node_modules/prisma/build/index.js generate",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "postinstall": "prisma generate",
+    "postinstall": "npm run prisma:generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
@@ -40,6 +41,6 @@
     "typescript": "5.9.3"
   },
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=20.19.0"
   }
 }
