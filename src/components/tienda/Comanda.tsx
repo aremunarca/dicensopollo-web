@@ -7,9 +7,9 @@ import type { SucursalPublica } from '@/lib/admin-tipos';
 export type Linea = { id: number; nombre: string; opcion: string | null; precio: number; qty: number; img: string };
 
 type Paso = 'comanda' | 'datos' | 'listo';
-type Cliente = { nombre: string; telefono: string; entrega: string; comuna: string; direccion: string; pago: string; notas: string; sucursalId: string };
+type Cliente = { nombre: string; telefono: string; entrega: string; comuna: string; direccion: string; pago: string; notas: string };
 const CLAVE_CLIENTE = 'dc_cliente_v1';
-const VACIO: Omit<Cliente, 'sucursalId'> = { nombre: '', telefono: '', entrega: CONFIG.entregas[0], comuna: '', direccion: '', pago: CONFIG.pagos[0], notas: '' };
+const VACIO: Cliente = { nombre: '', telefono: '', entrega: CONFIG.entregas[0], comuna: '', direccion: '', pago: CONFIG.pagos[0], notas: '' };
 
 /**
  * La comanda: el pedido impreso como ticket de cocina. Paso 1 revisa los productos,
@@ -19,13 +19,15 @@ export default function Comanda(props: {
   abierta: boolean;
   lineas: Linea[];
   sucursales: SucursalPublica[];
+  sucursalId: string;
+  onSucursalChange: (id: string) => void;
   onCantidad: (id: number, qty: number) => void;
   onVaciar: () => void;
   onCerrar: () => void;
 }) {
-  const { abierta, lineas, onCerrar } = props;
+  const { abierta, lineas, onCerrar, sucursales, onSucursalChange } = props;
   const [paso, setPaso] = useState<Paso>('comanda');
-  const [c, setC] = useState<Cliente>(() => ({ ...VACIO, sucursalId: String(props.sucursales[0]?.id ?? '') }));
+  const [c, setC] = useState<Cliente>(VACIO);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
   const [listo, setListo] = useState<{ numero: string; whatsapp: string; total: number } | null>(null);
@@ -35,19 +37,20 @@ export default function Comanda(props: {
   const total = lineas.reduce((s, l) => s + l.precio * l.qty, 0);
   const unidades = lineas.reduce((s, l) => s + l.qty, 0);
   const delivery = esDelivery(c.entrega);
-  const sucursal = props.sucursales.find((s) => s.id === Number(c.sucursalId));
+  const sucursal = props.sucursales.find((s) => s.id === Number(props.sucursalId));
 
   // Datos del cliente guardados en este equipo (para el próximo pedido)
   useEffect(() => {
     try {
       const g = JSON.parse(localStorage.getItem(CLAVE_CLIENTE) ?? 'null');
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- se leen una vez al montar (localStorage no existe en el servidor)
-      if (g && typeof g === 'object') setC((x) => ({
-        ...x, ...g, notas: '',
-        sucursalId: props.sucursales.some((s) => s.id === Number(g.sucursalId)) ? String(g.sucursalId) : String(props.sucursales[0]?.id ?? ''),
-      }));
+      if (g && typeof g === 'object') {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- se leen una vez al montar (localStorage no existe en el servidor)
+        setC((x) => ({ ...x, ...g, notas: '' }));
+        const sucursalGuardada = sucursales.find((s) => s.id === Number(g.sucursalId));
+        onSucursalChange(String(sucursalGuardada?.id ?? sucursales[0]?.id ?? ''));
+      }
     } catch { /* datos dañados: se ignoran */ }
-  }, [props.sucursales]);
+  }, [sucursales, onSucursalChange]);
 
   useEffect(() => {
     if (!abierta) return;
@@ -74,13 +77,13 @@ export default function Comanda(props: {
     setEnviando(true);
     const res = await fetch('/api/pedidos', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...c, items: lineas.map((l) => ({ id: l.id, qty: l.qty })) }),
+      body: JSON.stringify({ ...c, sucursalId: props.sucursalId, items: lineas.map((l) => ({ id: l.id, qty: l.qty })) }),
     }).catch(() => null);
     const data = await res?.json().catch(() => null);
     setEnviando(false);
     if (!res?.ok || !data?.whatsapp) return setError(data?.error ?? 'Sin conexión. Revisa tu internet e intenta de nuevo.');
 
-    localStorage.setItem(CLAVE_CLIENTE, JSON.stringify({ ...c, notas: '' }));
+    localStorage.setItem(CLAVE_CLIENTE, JSON.stringify({ ...c, sucursalId: props.sucursalId, notas: '' }));
     setListo({ numero: data.numero, whatsapp: data.whatsapp, total: data.total });
     setPaso('listo');
     props.onVaciar();
@@ -153,7 +156,7 @@ export default function Comanda(props: {
           ) : (
             <form className="ticket__form" onSubmit={enviar} noValidate>
               <label className="campo">Sucursal
-                <select value={c.sucursalId} onChange={set('sucursalId')} required disabled={!props.sucursales.length}>
+                <select value={props.sucursalId} onChange={(e) => props.onSucursalChange(e.target.value)} required disabled={!props.sucursales.length}>
                   <option value="">Selecciona una sucursal</option>
                   {props.sucursales.map((s) => <option key={s.id} value={s.id}>{s.nombre} — {s.comuna}</option>)}
                 </select>

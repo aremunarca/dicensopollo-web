@@ -383,6 +383,9 @@ textarea.adm-input { resize: vertical; }
 .adm-sucursal-info em { color: var(--muted); font-style: normal; font-weight: 500; }
 .adm-sucursal-edicion { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .adm-sucursal-edicion .adm-input { width: 100%; padding: 8px 10px; }
+.adm-sucursal-miniatura { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 10px; object-fit: cover; }
+.adm-sucursal-foto-campo { grid-column: 1 / -1; }
+.adm-sucursal-foto { width: min(100%, 220px); aspect-ratio: 1; border-radius: 12px; object-fit: cover; }
 .adm-sucursal-acciones { display: flex; flex-wrap: wrap; gap: 7px; }
 .adm-sucursal-acciones .btn, .adm-sucursal-acciones .adm-btn { padding: 8px 12px; font-size: 12px; }
 .adm-sucursal-edicion .adm-sucursal-acciones { grid-column: 1 / -1; }

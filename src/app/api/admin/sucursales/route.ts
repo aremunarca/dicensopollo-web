@@ -9,7 +9,7 @@ export async function GET(req: Request) {
   return manejar(async () => json(await listarSucursalesAdmin()));
 }
 
-/** POST /api/admin/sucursales — { nombre, telefono, direccion, comuna }. */
+/** POST /api/admin/sucursales — datos del local, con latitud, longitud e imagen opcionales. */
 export async function POST(req: Request) {
   const auth = await autorizar(req, SOLO_GERENTE);
   if (auth.denegado) return auth.denegado;

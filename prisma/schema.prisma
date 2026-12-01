@@ -116,6 +116,9 @@ model Sucursal {
   telefono  String   @db.VarChar(20)
   direccion String   @db.VarChar(255)
   comuna    String   @default("Quinta Normal") @db.VarChar(80)
+  latitud   Float?
+  longitud  Float?
+  imagen    String?  @db.VarChar(500)
   activo    Boolean  @default(true)
   orden     Int      @default(0)
   createdAt DateTime @default(now()) @map("created_at")

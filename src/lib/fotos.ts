@@ -17,8 +17,11 @@ export function idDeUrl(url: string | null | undefined): number | null {
 export async function borrarSiHuerfana(url: string | null | undefined) {
   const id = idDeUrl(url);
   if (id === null) return;
-  const enUso = await prisma.producto.count({ where: { img: urlImagen(id) } });
-  if (!enUso) await prisma.imagen.deleteMany({ where: { id } });
+  const [enProductos, enSucursales] = await Promise.all([
+    prisma.producto.count({ where: { img: urlImagen(id) } }),
+    prisma.sucursal.count({ where: { imagen: urlImagen(id) } }),
+  ]);
+  if (!enProductos && !enSucursales) await prisma.imagen.deleteMany({ where: { id } });
 }
 
 /** Una foto es válida si es una ruta del sitio (/productos/…, /api/imagenes/…) o una URL http(s). */

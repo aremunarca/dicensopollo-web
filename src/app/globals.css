@@ -60,9 +60,15 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
 .cab__nav { display: flex; gap: 4px; }
 .cab__nav a { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--humo); transition: color .15s, background .15s; }
 .cab__nav a:hover { color: var(--crema); background: rgba(255, 244, 226, .07); }
-.cab__wa { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: var(--humo); }
-.cab__wa svg { color: var(--verde-wa); }
-.cab__wa:hover { color: var(--crema); }
+.cab__sucursales { position: relative; margin-left: auto; }
+.cab__sucursales-btn { display: inline-flex; align-items: center; gap: 8px; max-width: 190px; height: 44px; padding: 0 14px; border: 1px solid var(--linea); border-radius: 999px; background: var(--carbon); color: var(--crema); font-weight: 700; }
+.cab__sucursales-btn:hover { border-color: var(--fuego); }
+.cab__sucursales-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cab__sucursales-lista { position: absolute; top: calc(100% + 10px); right: 0; z-index: 45; width: min(320px, calc(100vw - 24px)); padding: 8px; border: 1px solid var(--linea); border-radius: 16px; background: var(--carbon); box-shadow: var(--sombra); }
+.cab__sucursales-lista button { display: grid; width: 100%; gap: 3px; padding: 12px; border: 0; border-radius: 10px; background: transparent; color: var(--crema); text-align: left; }
+.cab__sucursales-lista button:hover, .cab__sucursales-lista button.is-on { background: rgba(255, 179, 26, .12); }
+.cab__sucursales-lista button span { color: var(--humo); font-size: 13px; }
+.cab__sucursales-lista p { margin: 8px; color: var(--humo); }
 .cab__comanda {
   position: relative; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border: 0; border-radius: 999px;
   background: var(--rojo); color: #fff; font-weight: 700; box-shadow: 0 10px 24px -12px var(--rojo);
@@ -341,7 +347,6 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
   .hero__plato { width: min(380px, 86%); order: -1; }
   .local__in { grid-template-columns: 1fr; }
   .local__foto { max-width: 520px; }
-  .cab__wa span { display: none; }
 }
 @media (max-width: 1100px) {
   .favoritos__riel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -360,6 +365,8 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
   .grilla { grid-template-columns: 1fr; gap: 12px; }
   .cab__in { gap: 12px; }
   .cab__marca span { display: none; }
+  .cab__sucursales-btn { width: 44px; justify-content: center; padding: 0; }
+  .cab__sucursales-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .cab__total { font-size: 14px; }
   .hero__precio { width: 108px; height: 108px; }
   .hero__precio b { font-size: 20px; }

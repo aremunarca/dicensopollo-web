@@ -146,7 +146,7 @@ export default function AdminPanel(props: {
             <VistaCarga productos={productos} maxKB={props.maxKB} toast={toast} onSesionVencida={sesionVencida} onAplicado={recargarCarta} />
           )}
           {vista === 'usuarios' && usuario.rol === 'GERENTE' && <VistaUsuarios yo={usuario} toast={toast} onSesionVencida={sesionVencida} />}
-          {vista === 'sucursales' && usuario.rol === 'GERENTE' && <VistaSucursales toast={toast} onSesionVencida={sesionVencida} />}
+          {vista === 'sucursales' && usuario.rol === 'GERENTE' && <VistaSucursales maxKB={props.maxKB} toast={toast} onSesionVencida={sesionVencida} />}
         </main>
       </div>
       {toastNodo}

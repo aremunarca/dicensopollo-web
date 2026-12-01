@@ -22,6 +22,11 @@ const IconoBolsa = () => (
     <path d="M6 7h12l1 13H5L6 7Z" /><path d="M9 10V6a3 3 0 0 1 6 0v4" />
   </svg>
 );
+const IconoTienda = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 10h18l-1.5-6h-15L3 10Z" /><path d="M5 10v10h14V10M9 20v-6h6v6" /><path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+  </svg>
+);
 
 /** La carta online de Di Censo Pollo. */
 export default function Tienda({ productos, sucursales }: { productos: ProductoCarta[]; sucursales: SucursalPublica[] }) {
@@ -29,9 +34,33 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
   const [abierta, setAbierta] = useState(false);
   const [q, setQ] = useState('');
   const [activa, setActiva] = useState('');
+  const [sucursalId, setSucursalId] = useState(String(sucursales[0]?.id ?? ''));
+  const [listaSucursalesAbierta, setListaSucursalesAbierta] = useState(false);
   const [toast, setToast] = useState({ txt: '', on: false });
   const [pulso, setPulso] = useState(0);
   const timerToast = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const sucursalSeleccionada = sucursales.find((s) => s.id === Number(sucursalId)) ?? sucursales[0];
+  const telefonoSucursal = sucursalSeleccionada?.telefono ?? CONFIG.whatsapp;
+  const telefonoVisible = sucursalSeleccionada
+    ? sucursalSeleccionada.telefono.startsWith('56') && sucursalSeleccionada.telefono.length === 11
+      ? `+56 ${sucursalSeleccionada.telefono[2]} ${sucursalSeleccionada.telefono.slice(3, 7)} ${sucursalSeleccionada.telefono.slice(7)}`
+      : `+${sucursalSeleccionada.telefono}`
+    : CONFIG.telefonoVisible;
+  const direccionSucursal = sucursalSeleccionada
+    ? `${sucursalSeleccionada.direccion}, ${sucursalSeleccionada.comuna}`
+    : DIRECCION_COMPLETA;
+  const coordenadas = sucursalSeleccionada && sucursalSeleccionada.latitud !== null && sucursalSeleccionada.longitud !== null
+    ? `${sucursalSeleccionada.latitud},${sucursalSeleccionada.longitud}`
+    : null;
+  const consultaMapa = sucursalSeleccionada
+    ? coordenadas ?? `${sucursalSeleccionada.nombre}, ${sucursalSeleccionada.direccion}, ${sucursalSeleccionada.comuna}, Chile`
+    : `${CONFIG.nombre}, ${CONFIG.direccion}, ${CONFIG.comuna}, Chile`;
+  const mapaEmbed = sucursalSeleccionada
+    ? `https://www.google.com/maps?q=${encodeURIComponent(consultaMapa)}&output=embed`
+    : MAPA_EMBED;
+  const mapaLink = sucursalSeleccionada
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(consultaMapa)}`
+    : MAPA_LINK;
 
   const porVariante = useMemo(() => {
     const m = new Map<number, { p: ProductoCarta; o: ProductoCarta['opciones'][number] }>();
@@ -119,9 +148,40 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
           <nav className="cab__nav" aria-label="Secciones">
             <a href="#carta">Carta</a>
             {destacados.length > 0 && <a href="#favoritos">Favoritos</a>}
-            <a href="#local">El local</a>
+            <a href="#local">Ubicación</a>
           </nav>
-          <a className="cab__wa" href={linkWa(WA_DEFAULT)} target="_blank" rel="noopener noreferrer"><IconoWa /><span>{CONFIG.telefonoVisible}</span></a>
+          <div className="cab__sucursales">
+            <button
+              type="button"
+              className="cab__sucursales-btn"
+              aria-expanded={listaSucursalesAbierta}
+              aria-controls="lista-sucursales"
+              onClick={() => setListaSucursalesAbierta((abierta) => !abierta)}
+            >
+              <IconoTienda />
+              <span className="cab__sucursales-txt">{sucursalSeleccionada?.nombre ?? 'Sucursales'}</span>
+            </button>
+            {listaSucursalesAbierta && (
+              <div className="cab__sucursales-lista" id="lista-sucursales" aria-label="Selecciona una sucursal">
+                {sucursales.map((sucursal) => (
+                  <button
+                    key={sucursal.id}
+                    type="button"
+                    className={sucursal.id === sucursalSeleccionada?.id ? 'is-on' : ''}
+                    aria-pressed={sucursal.id === sucursalSeleccionada?.id}
+                    onClick={() => {
+                      setSucursalId(String(sucursal.id));
+                      setListaSucursalesAbierta(false);
+                    }}
+                  >
+                    <b>{sucursal.nombre}</b>
+                    <span>{sucursal.direccion}, {sucursal.comuna}</span>
+                  </button>
+                ))}
+                {!sucursales.length && <p>No hay sucursales activas disponibles.</p>}
+              </div>
+            )}
+          </div>
           <button type="button" key={pulso} className={`cab__comanda${pulso ? ' pulso' : ''}`} onClick={() => setAbierta(true)} aria-label={`Abrir la comanda: ${unidades} productos, ${fmt(total)}`}>
             <IconoBolsa /><span className="cab__total">{unidades ? fmt(total) : 'Carrito'}</span>
             {unidades > 0 && <b className="cab__n">{unidades}</b>}
@@ -137,7 +197,6 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
           </div>
           <div className="wrap hero__in">
             <div className="hero__txt">
-              <p className="eyebrow">Comida al paso · {CONFIG.comuna}</p>
               <h1 id="t-hero" className="hero__titulo">
                 <span>El más rico,</span>
                 <span className="fuego">el más sabroso</span>
@@ -148,7 +207,7 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
               </p>
               <div className="hero__cta">
                 <a className="btn btn-fuego" href="#carta">Armar mi pedido</a>
-                <a className="btn btn-borde" href={linkWa(WA_DEFAULT)} target="_blank" rel="noopener noreferrer"><IconoWa /> Pedir por WhatsApp</a>
+                <a className="btn btn-borde" href={linkWa(WA_DEFAULT, telefonoSucursal)} target="_blank" rel="noopener noreferrer"><IconoWa /> Pedir por WhatsApp</a>
               </div>
               <ul className="hero__datos">
                 <li><b>Delivery</b> y retiro en el local</li>
@@ -158,7 +217,7 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
             <div className="hero__plato">
               <svg className="hero__anillo" viewBox="0 0 400 400" aria-hidden="true">
                 <defs><path id="anillo" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0" /></defs>
-                <text><textPath href="#anillo">DI CENSO POLLO ✦ EL MÁS RICO ✦ EL MÁS SABROSO ✦ COMIDA AL PASO ✦</textPath></text>
+                <text><textPath href="#anillo">DI CENSO POLLO ✦ RESTAURANTE CRIOLLO VENEZOLANO ✦ EL MÁS RICO ✦ EL MÁS SABROSO ✦</textPath></text>
               </svg>
               <div className="hero__foto"><img src="/marca/pollo-fuego.webp" alt="Pollo asado dorado con papas" width={464} height={364} /></div>
               {estrella && opEstrella && (
@@ -247,21 +306,21 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
         {/* ---------- El local ---------- */}
         <section className="seccion local" id="local" aria-labelledby="t-local">
           <div className="wrap local__in">
-            <div className="local__foto"><img src="/marca/local.webp" alt={`Fachada de ${CONFIG.nombre} en ${CONFIG.direccion}`} width={1000} height={979} loading="lazy" /></div>
+            <div className="local__foto"><img src={sucursalSeleccionada?.imagen || '/marca/local.webp'} alt={`Fachada de ${CONFIG.nombre}${sucursalSeleccionada ? `, sucursal ${sucursalSeleccionada.nombre}` : ''}`} width={1000} height={979} loading="lazy" /></div>
             <div className="local__info">
               <p className="eyebrow">Ubícanos</p>
-              <h2 id="t-local">Te esperamos en {CONFIG.comuna}</h2>
-              <p className="local__dir">{DIRECCION_COMPLETA}</p>
+              <h2 id="t-local">{sucursalSeleccionada ? `Te esperamos en ${sucursalSeleccionada.nombre}` : 'Te esperamos'}</h2>
+              <p className="local__dir">{direccionSucursal}</p>
               <p>¿Listo para probar el mejor pollo? Calidad y sabor en cada bocado. Visítanos o pide por WhatsApp.</p>
               <div className="local__cta">
-                <a className="btn btn-wa" href={linkWa(WA_DEFAULT)} target="_blank" rel="noopener noreferrer"><IconoWa /> {CONFIG.telefonoVisible}</a>
-                <a className="btn btn-borde" href={MAPA_LINK} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+                <a className="btn btn-wa" href={linkWa(WA_DEFAULT, telefonoSucursal)} target="_blank" rel="noopener noreferrer"><IconoWa /> {telefonoVisible}</a>
+                <a className="btn btn-borde" href={mapaLink} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
               </div>
               <div className="local__redes">
                 <a href={CONFIG.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
                 <a href={CONFIG.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
               </div>
-              <iframe className="local__mapa" src={MAPA_EMBED} title={`Mapa: ${DIRECCION_COMPLETA}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <iframe className="local__mapa" src={mapaEmbed} title={`Mapa: ${direccionSucursal}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
           </div>
         </section>
@@ -273,7 +332,7 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
             <img src="/marca/logo.webp" alt="" width={64} height={64} loading="lazy" />
             <p><b>{CONFIG.nombre}</b><span>{CONFIG.lema}</span></p>
           </div>
-          <p className="pie__dir">{CONFIG.direccion}, {CONFIG.comuna} · {CONFIG.telefonoVisible}</p>
+          <p className="pie__dir">{sucursalSeleccionada ? direccionSucursal : `${CONFIG.direccion}, ${CONFIG.comuna}`} · {telefonoVisible}</p>
           <a className="nw-credito" href="https://novawork.digital/" target="_blank" rel="noopener" aria-label="Desarrollado por Nova Work Marketing (abre novawork.digital)">
             <span>Desarrollado por</span><img src="/novawork/novawork-claro.webp" alt="Nova Work" width={1200} height={447} loading="lazy" />
           </a>
@@ -288,7 +347,7 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
         </button>
       )}
 
-      <Comanda abierta={abierta} lineas={lineas} sucursales={sucursales} onCantidad={cantidad} onVaciar={vaciar} onCerrar={cerrar} />
+      <Comanda abierta={abierta} lineas={lineas} sucursales={sucursales} sucursalId={sucursalId} onSucursalChange={setSucursalId} onCantidad={cantidad} onVaciar={vaciar} onCerrar={cerrar} />
       <div className={`toast${toast.on ? ' on' : ''}`} role="status" aria-live="polite">{toast.txt}</div>
     </>
   );

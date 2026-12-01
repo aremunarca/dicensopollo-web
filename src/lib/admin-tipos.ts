@@ -17,8 +17,17 @@ export type UsuarioSesion = { id: number; nombre: string; usuario: string; rol: 
 
 export type UsuarioPanel = UsuarioSesion & { activo: boolean; ultimoAcceso: string | null; createdAt: string };
 
-export type SucursalPublica = { id: number; nombre: string; direccion: string; comuna: string };
-export type SucursalAdmin = SucursalPublica & { telefono: string; activo: boolean; orden: number };
+export type SucursalPublica = {
+  id: number;
+  nombre: string;
+  telefono: string;
+  direccion: string;
+  comuna: string;
+  latitud: number | null;
+  longitud: number | null;
+  imagen: string | null;
+};
+export type SucursalAdmin = SucursalPublica & { activo: boolean; orden: number };
 
 /* ---------- Pedidos ---------- */
 
