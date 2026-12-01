@@ -1,6 +1,4 @@
-import type { NextConfig } from 'next';
-
-const nextConfig: NextConfig = {
+const nextConfig = {
   poweredByHeader: false,
   // htdocs tiene otros package-lock.json: se fija la raíz para que Next no tome la carpeta padre.
   turbopack: { root: process.cwd() },
