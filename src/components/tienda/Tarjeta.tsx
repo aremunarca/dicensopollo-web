@@ -7,9 +7,10 @@ import { fmt, type ProductoCarta } from '@/lib/config';
  * Tarjeta de la carta: foto, descripción, opciones (chips) y cantidad. Se agrega a la comanda
  * sin abrir ventanas. Los agotados se ven con sello y no se pueden pedir.
  */
-export default function Tarjeta({ p, onAgregar, grande = false }: {
+export default function Tarjeta({ p, onAgregar, onVistaPrevia, grande = false }: {
   p: ProductoCarta;
   onAgregar: (varianteId: number, qty: number) => void;
+  onVistaPrevia: (img: string, nombre: string) => void;
   grande?: boolean;
 }) {
   const [sel, setSel] = useState(p.opciones[0]?.id ?? 0);
@@ -31,7 +32,11 @@ export default function Tarjeta({ p, onAgregar, grande = false }: {
   return (
     <article className={`plato${grande ? ' plato--grande' : ''}${p.agotado ? ' is-agotado' : ''}`} id={grande ? undefined : `p-${p.slug}`}>
       <div className="plato__foto">
-        {p.img ? <img src={p.img} alt={p.nombre} loading="lazy" width={800} height={800} /> : <span className="plato__sinfoto" aria-hidden="true" />}
+        {p.img ? (
+          <button type="button" className="plato__foto-ampliar" onClick={() => onVistaPrevia(p.img, p.nombre)} aria-label={`Ampliar imagen de ${p.nombre}`}>
+            <img src={p.img} alt="" loading="lazy" width={800} height={800} />
+          </button>
+        ) : <span className="plato__sinfoto" aria-hidden="true" />}
         {p.agotado && <span className="plato__sello">Agotado hoy</span>}
         {varias && <span className="plato__desde">desde <b>{fmt(desde)}</b></span>}
         {!grande && (

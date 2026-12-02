@@ -38,7 +38,21 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
   const [listaSucursalesAbierta, setListaSucursalesAbierta] = useState(false);
   const [toast, setToast] = useState({ txt: '', on: false });
   const [pulso, setPulso] = useState(0);
+  const [vistaPrevia, setVistaPrevia] = useState<{ img: string; nombre: string } | null>(null);
   const timerToast = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const dialogVistaPrevia = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = dialogVistaPrevia.current;
+    if (!dialog) return;
+    if (vistaPrevia && !dialog.open) dialog.showModal();
+    else if (!vistaPrevia && dialog.open) dialog.close();
+  }, [vistaPrevia]);
+  useEffect(() => {
+    if (!vistaPrevia) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = overflow; };
+  }, [vistaPrevia]);
   const sucursalSeleccionada = sucursales.find((s) => s.id === Number(sucursalId)) ?? sucursales[0];
   const telefonoSucursal = sucursalSeleccionada?.telefono ?? CONFIG.whatsapp;
   const telefonoVisible = sucursalSeleccionada
@@ -72,6 +86,7 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
   const estrella = productos.find((p) => p.slug === 'pollo-asado') ?? destacados[0] ?? productos[0];
   const precioEstrella = estrella ? Math.max(...estrella.opciones.map((o) => o.precio)) : 0;
   const opEstrella = estrella?.opciones.find((o) => o.precio === precioEstrella);
+  const mostrarVistaPrevia = (img: string, nombre: string) => setVistaPrevia({ img, nombre });
 
   // Comanda guardada en este equipo
   useEffect(() => {
@@ -245,7 +260,7 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
                 <h2 id="t-fav">Los favoritos de la casa</h2>
               </div>
               <div className="favoritos__riel">
-                {destacados.map((p) => <Tarjeta key={p.id} p={p} onAgregar={agregar} grande />)}
+                {destacados.map((p) => <Tarjeta key={p.id} p={p} onAgregar={agregar} onVistaPrevia={mostrarVistaPrevia} grande />)}
               </div>
             </div>
           </section>
@@ -280,12 +295,12 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
             {encontrados ? (
               <div className="seccion-carta">
                 <p className="carta__resultado">{encontrados.length ? `${encontrados.length} resultado${encontrados.length === 1 ? '' : 's'} para “${q.trim()}”` : `No encontramos “${q.trim()}”. Prueba con otra palabra.`}</p>
-                <div className="grilla">{encontrados.map((p) => <Tarjeta key={p.id} p={p} onAgregar={agregar} />)}</div>
+                <div className="grilla">{encontrados.map((p) => <Tarjeta key={p.id} p={p} onAgregar={agregar} onVistaPrevia={mostrarVistaPrevia} />)}</div>
               </div>
             ) : categorias.map((c, i) => (
               <section key={c} className="seccion-carta" id={idCat(c)} aria-labelledby={`t-${idCat(c)}`}>
                 <h3 className="seccion-carta__titulo" id={`t-${idCat(c)}`}><span>{String(i + 1).padStart(2, '0')}</span>{c}</h3>
-                <div className="grilla">{productos.filter((p) => p.categoria === c).map((p) => <Tarjeta key={p.id} p={p} onAgregar={agregar} />)}</div>
+                <div className="grilla">{productos.filter((p) => p.categoria === c).map((p) => <Tarjeta key={p.id} p={p} onAgregar={agregar} onVistaPrevia={mostrarVistaPrevia} />)}</div>
               </section>
             ))}
           </div>
@@ -347,6 +362,23 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
         </button>
       )}
 
+      <dialog
+        className="foto-vista"
+        ref={dialogVistaPrevia}
+        aria-label={vistaPrevia ? `Vista previa: ${vistaPrevia.nombre}` : 'Vista previa de imagen'}
+        onClose={() => setVistaPrevia(null)}
+        onCancel={(e) => { e.preventDefault(); setVistaPrevia(null); }}
+        onKeyDown={(e) => { if (e.key === 'Escape') setVistaPrevia(null); }}
+        onClick={(e) => { if (e.target === e.currentTarget) setVistaPrevia(null); }}
+      >
+        {vistaPrevia && (
+          <>
+            <button type="button" className="foto-vista__cerrar" onClick={() => setVistaPrevia(null)} aria-label="Cerrar vista previa">✕</button>
+            <img src={vistaPrevia.img} alt={vistaPrevia.nombre} />
+            <p>{vistaPrevia.nombre}</p>
+          </>
+        )}
+      </dialog>
       <Comanda abierta={abierta} lineas={lineas} sucursales={sucursales} sucursalId={sucursalId} onSucursalChange={setSucursalId} onCantidad={cantidad} onVaciar={vaciar} onCerrar={cerrar} />
       <div className={`toast${toast.on ? ' on' : ''}`} role="status" aria-live="polite">{toast.txt}</div>
     </>
