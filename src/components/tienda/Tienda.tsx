@@ -353,9 +353,6 @@ export default function Tienda({ productos, sucursales, contenido }: { productos
             <p><b>{CONFIG.nombre}</b><span>{secciones.pie.texto}</span></p>
           </div>
           <p className="pie__dir">{sucursalSeleccionada ? direccionSucursal : `${CONFIG.direccion}, ${CONFIG.comuna}`} · {telefonoVisible}</p>
-          <a className="nw-credito" href="https://novawork.digital/" target="_blank" rel="noopener" aria-label="Desarrollado por Nova Work Marketing (abre novawork.digital)">
-            <span>Desarrollado por</span><img src="/novawork/novawork-claro.webp" alt="Nova Work" width={1200} height={447} loading="lazy" />
-          </a>
         </div>
         <p className="pie__copy">© {new Date().getFullYear()} {CONFIG.nombre}. Precios en pesos chilenos (CLP).</p>
       </footer>

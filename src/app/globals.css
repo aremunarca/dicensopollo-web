@@ -281,8 +281,6 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
 .pie__marca span, .pie__dir, .pie__copy { color: var(--texto-secundario, var(--tenue)); font-size: 14px; }
 .pie__dir { margin: 0; }
 .pie__copy { text-align: center; margin: 22px 0 0; }
-.nw-credito { display: inline-flex; align-items: center; gap: 10px; color: var(--texto-secundario, var(--tenue)); font-size: 13px; }
-.nw-credito img { height: 26px; width: auto; }
 
 /* Barra inferior de la comanda (móvil) */
 .barra-comanda {
