@@ -1,4 +1,4 @@
-// Di Censo Pollo — esquema de base de datos (MySQL / MariaDB de XAMPP).
+// Dicenso Pollo — esquema de base de datos (MySQL / MariaDB de XAMPP).
 // Carta (categorías, productos y sus opciones), fotos subidas desde el panel, usuarios y pedidos por WhatsApp.
 
 generator client {
@@ -127,6 +127,26 @@ model Sucursal {
 
   @@index([activo, orden])
   @@map("sucursales")
+}
+
+/// Textos e imágenes editables de las secciones de la portada.
+model ContenidoInicio {
+  id        Int      @id @default(autoincrement())
+  clave     String   @unique @db.VarChar(40)
+  nombre    String   @db.VarChar(100)
+  etiqueta  String   @default("") @db.VarChar(120)
+  titulo    String   @default("") @db.VarChar(240)
+  subtitulo String   @default("") @db.VarChar(240)
+  tamanoTextoAro Int @default(21) @map("tamano_texto_aro")
+  texto     String   @db.Text
+  imagen    String   @default("") @db.VarChar(500)
+  alt       String   @default("") @db.VarChar(255)
+  orden     Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([orden])
+  @@map("contenido_inicio")
 }
 
 /// Estados del pedido. CONFIRMADO y ENTREGADO cuentan como venta en las estadísticas.

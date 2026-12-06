@@ -407,7 +407,7 @@ export async function generarPlantilla(formato: 'xlsx' | 'csv', conCarta: boolea
 
   const categorias = await prisma.categoria.findMany({ orderBy: [{ orden: 'asc' }, { nombre: 'asc' }], select: { nombre: true } });
   const libro = new ExcelJS.Workbook();
-  libro.creator = 'Di Censo Pollo';
+  libro.creator = 'Dicenso Pollo';
   const hoja = libro.addWorksheet('Carta', { views: [{ state: 'frozen', ySplit: 1 }] });
   const ancho: Partial<Record<Campo, number>> = { id: 7, codigo: 28, producto: 24, variante: 16, precio: 10, detalle: 30, categoria: 22, descripcion: 44, selector: 12, img: 32 };
   hoja.columns = COLUMNAS.map((c) => ({ header: c.titulo, key: c.campo, width: ancho[c.campo] ?? 10, style: c.campo === 'precio' ? { numFmt: '"$"#,##0' } : {} }));

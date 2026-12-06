@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ROL_TEXTO, vistasDe, type ProductoAdmin, type Rol, type UsuarioSesion, type Vista } from '@/lib/admin-tipos';
+import type { ContenidoInicio } from '@/lib/inicio-tipos';
 import { api, ICONOS, useToast } from './comun';
 import VistaProductos from './VistaProductos';
 import VistaPedidos from './VistaPedidos';
@@ -9,6 +10,7 @@ import VistaEstadisticas from './VistaEstadisticas';
 import VistaUsuarios from './VistaUsuarios';
 import VistaCarga from './VistaCarga';
 import VistaSucursales from './VistaSucursales';
+import VistaInicio from './VistaInicio';
 
 const MENU: { titulo: string; items: { id: Vista; label: string; icono: ReactNode; roles: Rol[] }[] }[] = [
   {
@@ -17,6 +19,7 @@ const MENU: { titulo: string; items: { id: Vista; label: string; icono: ReactNod
       { id: 'estadisticas', label: 'Ventas y estadísticas', icono: ICONOS.estadisticas, roles: ['GERENTE'] },
       { id: 'usuarios', label: 'Usuarios', icono: ICONOS.usuarios, roles: ['GERENTE'] },
       { id: 'sucursales', label: 'Sucursales', icono: ICONOS.sucursales, roles: ['GERENTE'] },
+      { id: 'inicio', label: 'Editar portada', icono: ICONOS.inicio, roles: ['GERENTE'] },
     ],
   },
   {
@@ -33,6 +36,7 @@ const TITULOS: Record<Vista, { eyebrow: string; titulo: string }> = {
   estadisticas: { eyebrow: 'Gerencia', titulo: 'Ventas y estadísticas' },
   usuarios: { eyebrow: 'Gerencia', titulo: 'Usuarios del panel' },
   sucursales: { eyebrow: 'Gerencia', titulo: 'Sucursales' },
+  inicio: { eyebrow: 'Gerencia', titulo: 'Editar pantalla principal' },
   pedidos: { eyebrow: 'Operación', titulo: 'Pedidos' },
   productos: { eyebrow: 'Operación', titulo: 'Carta y precios' },
   carga: { eyebrow: 'Operación', titulo: 'Carga masiva y fotos en lote' },
@@ -47,6 +51,7 @@ export default function AdminPanel(props: {
   vistaInicial: Vista;
   pedidoInicial: number | null;
   pendientes: number;
+  contenidoInicio: ContenidoInicio[];
 }) {
   const { usuario } = props;
   const [vista, setVista] = useState<Vista>(props.vistaInicial);
@@ -93,8 +98,8 @@ export default function AdminPanel(props: {
     <div className="adm adm-panel">
       <aside className={`adm-side${menuAbierto ? ' is-open' : ''}`} aria-label="Menú del panel">
         <div className="adm-side__marca">
-          <img className="adm-side__logo" src="/marca/logo.webp" alt="" width={52} height={52} />
-          <span><b>Di Censo Pollo</b><small>Panel administrativo</small></span>
+          <img className="adm-side__logo" src="/marca/logo-dicenso.webp" alt="" width={52} height={52} />
+          <span><b>Dicenso Pollo</b><small>Panel administrativo</small></span>
         </div>
         <nav className="adm-side__nav">
           {MENU.map((sec) => {
@@ -147,6 +152,7 @@ export default function AdminPanel(props: {
           )}
           {vista === 'usuarios' && usuario.rol === 'GERENTE' && <VistaUsuarios yo={usuario} toast={toast} onSesionVencida={sesionVencida} />}
           {vista === 'sucursales' && usuario.rol === 'GERENTE' && <VistaSucursales maxKB={props.maxKB} toast={toast} onSesionVencida={sesionVencida} />}
+          {vista === 'inicio' && usuario.rol === 'GERENTE' && <VistaInicio contenido={props.contenidoInicio} maxKB={props.maxKB} toast={toast} onSesionVencida={sesionVencida} />}
         </main>
       </div>
       {toastNodo}

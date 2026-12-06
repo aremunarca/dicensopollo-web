@@ -25,7 +25,7 @@ export default function PedidoPantalla({ id, usuario }: { id: number; usuario: U
     <div className="adm">
       <header className="adm-top">
         <div className="adm-contenedor adm-top__in">
-          <Link href={PANEL} aria-label="Ir al panel" className="adm-top__marca"><img src="/marca/logo.webp" alt="" width={40} height={40} /><b>Di Censo Pollo</b></Link>
+          <Link href={PANEL} aria-label="Ir al panel" className="adm-top__marca"><img src="/marca/logo-dicenso.webp" alt="" width={40} height={40} /><b>Dicenso Pollo</b></Link>
           <div className="adm-top__der">
             <span className="adm-top__user">{usuario.nombre} · {ROL_TEXTO[usuario.rol]}</span>
             <Link className="adm-btn adm-btn--claro" href={PANEL}>← Todos los pedidos</Link>

@@ -2,7 +2,7 @@
   "name": "dicenso-pollo",
   "version": "1.0.0",
   "private": true,
-  "description": "Di Censo Pollo: carta online con pedidos por WhatsApp y panel administrativo (Next.js + Prisma + MySQL/MariaDB)",
+  "description": "Dicenso Pollo: carta online con pedidos por WhatsApp y panel administrativo (Next.js + Prisma + MySQL/MariaDB)",
   "type": "module",
   "scripts": {
     "dev": "node scripts/next.mjs dev",

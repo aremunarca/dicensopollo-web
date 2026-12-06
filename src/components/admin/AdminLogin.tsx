@@ -24,8 +24,8 @@ export default function AdminLogin({ titulo = 'Panel administrativo' }: { titulo
   return (
     <main className="adm-login">
       <form className="adm-caja" onSubmit={entrar}>
-        <img className="adm-login__logo" src="/marca/logo.webp" alt="Di Censo Pollo" width={112} height={112} />
-        <p className="adm-eyebrow">Di Censo Pollo</p>
+        <img className="adm-login__logo" src="/marca/logo-dicenso.webp" alt="Dicenso Pollo" width={112} height={112} />
+        <p className="adm-eyebrow">Dicenso Pollo</p>
         <h1>{titulo}</h1>
         <label className="adm-campo">
           Usuario

@@ -4,11 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CONFIG, DIRECCION_COMPLETA, MAPA_EMBED, MAPA_LINK, WA_DEFAULT, fmt, linkWa, type ProductoCarta } from '@/lib/config';
 import { norm } from '@/lib/texto';
 import type { SucursalPublica } from '@/lib/admin-tipos';
+import { contenidoInicioPorClave, type ContenidoInicio } from '@/lib/inicio-tipos';
 import Tarjeta from './Tarjeta';
 import Comanda, { type Linea } from './Comanda';
 
 const CLAVE_COMANDA = 'dc_comanda_v1';
-const TICKER = ['Pollos asados', 'Papas fritas', 'Empanadas', 'Arepas', 'Cachapas', 'Completos', 'Colaciones', 'Sopaipillas', 'Delivery'];
 // Chispas de la portada (posiciones fijas para que el servidor y el navegador dibujen lo mismo)
 const CHISPAS = [8, 15, 23, 31, 38, 46, 52, 61, 67, 74, 81, 88, 93, 97].map((x, i) => ({ x, d: (i * 0.73) % 6, t: 5 + ((i * 1.7) % 4), s: 3 + (i % 3) * 2 }));
 
@@ -28,8 +28,10 @@ const IconoTienda = () => (
   </svg>
 );
 
-/** La carta online de Di Censo Pollo. */
-export default function Tienda({ productos, sucursales }: { productos: ProductoCarta[]; sucursales: SucursalPublica[] }) {
+/** La carta online de Dicenso Pollo. */
+export default function Tienda({ productos, sucursales, contenido }: { productos: ProductoCarta[]; sucursales: SucursalPublica[]; contenido: ContenidoInicio[] }) {
+  const secciones = contenidoInicioPorClave(contenido);
+  const especialidades = secciones.ticker.texto.split('\n').map((texto) => texto.trim()).filter(Boolean);
   const [comanda, setComanda] = useState<Map<number, number>>(new Map());
   const [abierta, setAbierta] = useState(false);
   const [q, setQ] = useState('');
@@ -40,6 +42,10 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
   const [pulso, setPulso] = useState(0);
   const timerToast = useRef<ReturnType<typeof setTimeout>>(undefined);
   const sucursalSeleccionada = sucursales.find((s) => s.id === Number(sucursalId)) ?? sucursales[0];
+  const tituloLocal = secciones.local.titulo
+    .replaceAll('{sucursal}', sucursalSeleccionada?.nombre ?? '')
+    .replace(/\s+en\s*$/, '')
+    .trim();
   const telefonoSucursal = sucursalSeleccionada?.telefono ?? CONFIG.whatsapp;
   const telefonoVisible = sucursalSeleccionada
     ? sucursalSeleccionada.telefono.startsWith('56') && sucursalSeleccionada.telefono.length === 11
@@ -142,8 +148,8 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
       <header className="cab">
         <div className="wrap cab__in">
           <a className="cab__marca" href="#inicio" aria-label={`${CONFIG.nombre}, inicio`}>
-            <img src="/marca/logo.webp" alt="" width={48} height={48} />
-            <span>Di Censo<b>Pollo</b></span>
+            <img src={secciones.marca.imagen || '/marca/logo-dicenso.webp'} alt={secciones.marca.alt} width={48} height={48} />
+            <span>Dicenso<b>Pollo</b></span>
           </a>
           <nav className="cab__nav" aria-label="Secciones">
             <a href="#carta">Carta</a>
@@ -198,12 +204,11 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
           <div className="wrap hero__in">
             <div className="hero__txt">
               <h1 id="t-hero" className="hero__titulo">
-                <span>El más rico,</span>
-                <span className="fuego">el más sabroso</span>
+                <span>{secciones.hero.etiqueta}</span>
+                <span className="fuego">{secciones.hero.titulo}</span>
               </h1>
               <p className="hero__lead">
-                Seleccionamos el mejor pollo y lo preparamos con recetas que resaltan su sabor: doradito, jugosito y delicioso,
-                con papas crujientes y ensalada fresca.
+                {secciones.hero.texto}
               </p>
               <div className="hero__cta">
                 <a className="btn btn-fuego" href="#carta">Armar mi pedido</a>
@@ -217,9 +222,9 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
             <div className="hero__plato">
               <svg className="hero__anillo" viewBox="0 0 400 400" aria-hidden="true">
                 <defs><path id="anillo" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0" /></defs>
-                <text><textPath href="#anillo">DI CENSO POLLO ✦ RESTAURANTE CRIOLLO VENEZOLANO ✦ EL MÁS RICO ✦ EL MÁS SABROSO ✦</textPath></text>
+                <text style={{ fontSize: `${secciones.hero.tamanoTextoAro}px` }}><textPath href="#anillo">{secciones.hero.subtitulo}</textPath></text>
               </svg>
-              <div className="hero__foto"><img src="/marca/pollo-fuego.webp" alt="Pollo asado dorado con papas" width={464} height={364} /></div>
+              <div className="hero__foto"><img src={secciones.hero.imagen || '/marca/pollo-fuego.webp'} alt={secciones.hero.alt} width={464} height={364} /></div>
               {estrella && opEstrella && (
                 <a className="hero__precio" href={`#p-${estrella.slug}`}>
                   <small>{estrella.nombre}{opEstrella.nombre ? ` ${opEstrella.nombre.toLowerCase()}` : ''}</small>
@@ -230,19 +235,19 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
           </div>
         </section>
 
-        <div className="ticker" aria-hidden="true">
+        {especialidades.length > 0 && <div className="ticker" aria-hidden="true">
           <div className="ticker__pista">
-            {[0, 1].map((k) => <span key={k}>{TICKER.map((t) => <span key={t}>{t}<i>✦</i></span>)}</span>)}
+            {[0, 1].map((k) => <span key={k}>{especialidades.map((t, i) => <span key={`${i}-${t}`}>{t}<i>✦</i></span>)}</span>)}
           </div>
-        </div>
+        </div>}
 
         {/* ---------- Favoritos ---------- */}
         {destacados.length > 0 && (
           <section className="seccion favoritos" id="favoritos" aria-labelledby="t-fav">
             <div className="wrap">
               <div className="titulo-sec">
-                <p className="eyebrow">Los que más salen</p>
-                <h2 id="t-fav">Los favoritos de la casa</h2>
+                <p className="eyebrow">{secciones.favoritos.etiqueta}</p>
+                <h2 id="t-fav">{secciones.favoritos.titulo}</h2>
               </div>
               <div className="favoritos__riel">
                 {destacados.map((p) => <Tarjeta key={p.id} p={p} onAgregar={agregar} grande />)}
@@ -256,8 +261,8 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
           <div className="wrap">
             <div className="titulo-sec titulo-sec--fila">
               <div>
-                <p className="eyebrow">Elige, agrega y envía</p>
-                <h2 id="t-carta">La carta</h2>
+                <p className="eyebrow">{secciones.carta.etiqueta}</p>
+                <h2 id="t-carta">{secciones.carta.titulo}</h2>
               </div>
               <label className="buscar">
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -294,11 +299,11 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
         {/* ---------- Cómo pedir ---------- */}
         <section className="seccion pasos" aria-labelledby="t-pasos">
           <div className="wrap">
-            <div className="titulo-sec"><p className="eyebrow">Así de fácil</p><h2 id="t-pasos">Cómo pedir</h2></div>
+            <div className="titulo-sec"><p className="eyebrow">{secciones.pasos.etiqueta}</p><h2 id="t-pasos">{secciones.pasos.titulo}</h2></div>
             <ol className="pasos__lista">
-              <li><b>1</b><h3>Arma tu comanda</h3><p>Elige el tamaño o el relleno en cada plato y agrégalo. Tu comanda se guarda mientras navegas.</p></li>
-              <li><b>2</b><h3>Envíala por WhatsApp</h3><p>Completa tus datos y la comanda llega a la cocina con el detalle y el total.</p></li>
-              <li><b>3</b><h3>Recibe o retira</h3><p>Te confirmamos por WhatsApp. Delivery a tu puerta o retiro en {CONFIG.direccion}.</p></li>
+              {(['paso-1', 'paso-2', 'paso-3'] as const).map((clave, i) => (
+                <li key={clave}><b>{i + 1}</b><h3>{secciones[clave].titulo}</h3><p>{secciones[clave].texto}</p></li>
+              ))}
             </ol>
           </div>
         </section>
@@ -306,12 +311,12 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
         {/* ---------- El local ---------- */}
         <section className="seccion local" id="local" aria-labelledby="t-local">
           <div className="wrap local__in">
-            <div className="local__foto"><img src={sucursalSeleccionada?.imagen || '/marca/local.webp'} alt={`Fachada de ${CONFIG.nombre}${sucursalSeleccionada ? `, sucursal ${sucursalSeleccionada.nombre}` : ''}`} width={1000} height={979} loading="lazy" /></div>
+            <div className="local__foto"><img src={sucursalSeleccionada?.imagen || secciones.local.imagen || '/marca/local.webp'} alt={secciones.local.alt.replace('{sucursal}', sucursalSeleccionada?.nombre ?? CONFIG.nombre)} width={1000} height={979} loading="lazy" /></div>
             <div className="local__info">
-              <p className="eyebrow">Ubícanos</p>
-              <h2 id="t-local">{sucursalSeleccionada ? `Te esperamos en ${sucursalSeleccionada.nombre}` : 'Te esperamos'}</h2>
+              <p className="eyebrow">{secciones.local.etiqueta}</p>
+              <h2 id="t-local">{tituloLocal || 'Te esperamos'}</h2>
               <p className="local__dir">{direccionSucursal}</p>
-              <p>¿Listo para probar el mejor pollo? Calidad y sabor en cada bocado. Visítanos o pide por WhatsApp.</p>
+              <p>{secciones.local.texto}</p>
               <div className="local__cta">
                 <a className="btn btn-wa" href={linkWa(WA_DEFAULT, telefonoSucursal)} target="_blank" rel="noopener noreferrer"><IconoWa /> {telefonoVisible}</a>
                 <a className="btn btn-borde" href={mapaLink} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
@@ -329,8 +334,8 @@ export default function Tienda({ productos, sucursales }: { productos: ProductoC
       <footer className="pie">
         <div className="wrap pie__in">
           <div className="pie__marca">
-            <img src="/marca/logo.webp" alt="" width={64} height={64} loading="lazy" />
-            <p><b>{CONFIG.nombre}</b><span>{CONFIG.lema}</span></p>
+            <img src={secciones.marca.imagen || '/marca/logo-dicenso.webp'} alt={secciones.marca.alt} width={64} height={64} loading="lazy" />
+            <p><b>{CONFIG.nombre}</b><span>{secciones.pie.texto}</span></p>
           </div>
           <p className="pie__dir">{sucursalSeleccionada ? direccionSucursal : `${CONFIG.direccion}, ${CONFIG.comuna}`} · {telefonoVisible}</p>
           <a className="nw-credito" href="https://novawork.digital/" target="_blank" rel="noopener" aria-label="Desarrollado por Nova Work Marketing (abre novawork.digital)">

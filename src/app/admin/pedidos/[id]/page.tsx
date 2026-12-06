@@ -11,7 +11,7 @@ type Props = PageProps<'/admin/pedidos/[id]'>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const id = leerIdPedido((await params).id);
-  return { title: `${id ? `Pedido ${numeroPedido(id)}` : 'Pedido'} · Di Censo Pollo`, robots: { index: false, follow: false } };
+  return { title: `${id ? `Pedido ${numeroPedido(id)}` : 'Pedido'} · Dicenso Pollo`, robots: { index: false, follow: false } };
 }
 
 /**

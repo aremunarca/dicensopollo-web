@@ -3,10 +3,10 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || 'https://dicensopollo.com'),
-  title: 'Di Censo Pollo · El más rico, el más sabroso',
+  title: 'Dicenso Pollo · El más rico, el más sabroso',
   description:
     'Pollo asado, papas fritas, empanadas, arepas, cachapas, completos y colaciones en Quinta Normal. Arma tu pedido en la carta online y envíalo por WhatsApp. Delivery y retiro en el local.',
-  openGraph: { title: 'Di Censo Pollo', description: 'El más rico, el más sabroso. Pide por WhatsApp.', images: ['/marca/logo-512.png'], locale: 'es_CL', type: 'website' },
+  openGraph: { title: 'Dicenso Pollo', description: 'El más rico, el más sabroso. Pide por WhatsApp.', images: ['/marca/logo-dicenso-512.png'], locale: 'es_CL', type: 'website' },
 };
 
 export const viewport: Viewport = {

@@ -1,4 +1,4 @@
-/* Di Censo Pollo · "Carta a la brasa"
+/* Dicenso Pollo · "Carta a la brasa"
    Carbón, brasa roja y fuego amarillo del logo. Bowlby One = el letrero del local; la comanda es un ticket de cocina. */
 :root {
   --negro: #120c0a;
@@ -177,7 +177,7 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
 .plato__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .plato:hover .plato__foto img { transform: scale(1.06); }
 .plato__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(18, 12, 10, .65)); pointer-events: none; }
-.plato__sinfoto { position: absolute; inset: 0; background: url(/marca/logo.webp) center / 44% no-repeat, radial-gradient(circle at 50% 120%, rgba(227, 38, 27, .4), transparent 60%); opacity: .5; }
+.plato__sinfoto { position: absolute; inset: 0; background: url(/marca/logo-dicenso.webp) center / 44% no-repeat, radial-gradient(circle at 50% 120%, rgba(227, 38, 27, .4), transparent 60%); opacity: .5; }
 .plato__desde { position: absolute; z-index: 1; left: 12px; bottom: 10px; font-size: 12px; color: var(--humo); text-transform: uppercase; letter-spacing: .06em; }
 .plato__desde b { display: block; font-family: var(--f-letrero); font-weight: 400; font-size: 20px; color: var(--amarillo); letter-spacing: 0; }
 .plato__sello {

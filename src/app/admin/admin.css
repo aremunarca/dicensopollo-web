@@ -1,4 +1,4 @@
-/* Panel administrativo de Di Censo Pollo. Misma estructura que los paneles de los otros sitios (prefijo adm-),
+/* Panel administrativo de Dicenso Pollo. Misma estructura que los paneles de los otros sitios (prefijo adm-),
    con la paleta de la marca: menú carbón, acento rojo brasa y fondo crema claro para trabajar cómodo. */
 
 body:has(.adm), body:has(.adm-login) { background: #f7f1e8; color: #2a1d18; }
@@ -401,6 +401,40 @@ textarea.adm-input { resize: vertical; }
 .adm-form { display: grid; gap: 12px; }
 .adm-form > header { margin-bottom: 2px; }
 
+/* Edición de contenido de la portada */
+.adm-inicio { display: grid; grid-template-columns: minmax(190px, .7fr) minmax(0, 2fr); gap: 14px; align-items: start; }
+.adm-inicio__secciones { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--blanco); }
+.adm-inicio__secciones > p { margin: 3px 8px 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.adm-inicio__secciones button { display: grid; gap: 2px; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
+.adm-inicio__secciones button:hover { background: var(--rosa-base); }
+.adm-inicio__secciones button.is-active { background: var(--vino); color: var(--blanco); }
+.adm-inicio__secciones button span { font-size: 13px; font-weight: 700; }
+.adm-inicio__secciones button small { color: var(--muted); font-size: 11px; }
+.adm-inicio__secciones button.is-active small { color: rgba(255, 255, 255, .72); }
+.adm-inicio__tarjeta { min-width: 0; }
+.adm-inicio__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, .72fr); gap: 22px; }
+.adm-inicio__campos { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.adm-inicio__campos .adm-input { width: 100%; }
+.adm-inicio__tamano-valor { display: flex; align-items: center; gap: 12px; }
+.adm-inicio__rango { flex: 1; min-width: 0; accent-color: var(--fucsia); }
+.adm-inicio__tamano-valor output { min-width: 44px; color: var(--fucsia); font-variant-numeric: tabular-nums; text-align: right; }
+.adm-inicio__foto { display: grid; gap: 10px; }
+.adm-inicio__miniatura { width: min(100%, 240px); aspect-ratio: 1; border-radius: 12px; object-fit: cover; background: var(--rosa-base); }
+.adm-inicio__sin-foto { display: grid; width: min(100%, 240px); aspect-ratio: 1; place-items: center; border: 1px dashed var(--rosa-suave); border-radius: 12px; color: var(--muted); font-size: 13px; }
+.adm-inicio__acciones-foto { display: flex; flex-wrap: wrap; gap: 7px; }
+.adm-inicio__acciones-foto label { cursor: pointer; }
+.adm-inicio__preview { position: sticky; top: 18px; display: grid; align-content: start; gap: 10px; min-height: 200px; padding: 16px; border-radius: 14px; background: #1c1412; color: #fff4e2; overflow-wrap: anywhere; }
+.adm-inicio__preview > p:first-child { margin: 0; color: #ffb31a; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.adm-inicio__preview img { width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; object-fit: cover; }
+.adm-inicio__preview small { color: #ffb31a; font-weight: 700; }
+.adm-inicio__preview .adm-inicio__preview-arco { color: #ffd447; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.adm-inicio__preview h3 { margin: 0; color: #fff4e2; font-size: 22px; }
+.adm-inicio__preview h3 strong { display: block; color: #ffd447; }
+.adm-inicio__preview p { margin: 0; color: rgba(255, 244, 226, .78); font-size: 13px; white-space: pre-line; }
+.adm-inicio__preview .adm-inicio__preview-lista { font-family: var(--font-head); font-weight: 700; color: #ffd447; }
+.adm-inicio__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.adm-inicio__pie > span { color: var(--muted); font-size: 13px; }
+
 /* Carga masiva */
 .adm-pasos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
 .adm-pasos .adm-card + .adm-card { margin-top: 0; }
@@ -464,6 +498,10 @@ textarea.adm-input { resize: vertical; }
   .adm-usuarios, .adm-sucursales, .adm-pasos { grid-template-columns: 1fr; }
   .ef__cuerpo { grid-template-columns: 1fr; }
   .ef__vista { justify-self: center; }
+  .adm-inicio { grid-template-columns: 1fr; }
+  .adm-inicio__secciones { display: flex; overflow-x: auto; gap: 6px; }
+  .adm-inicio__secciones > p { display: none; }
+  .adm-inicio__secciones button { min-width: 150px; }
 }
 @media (max-width: 900px) {
   .adm-panel { display: block; }
@@ -509,4 +547,7 @@ textarea.adm-input { resize: vertical; }
   .adm-rapida__fila .adm-check-mini { grid-column: 1 / -1; }
   .ef__filtros { grid-template-columns: repeat(3, 1fr); }
   .ef__cuerpo { padding: 14px; }
+  .adm-inicio__grid { grid-template-columns: 1fr; }
+  .adm-inicio__preview { position: static; }
+  .adm-inicio__pie .btn { flex: 1; }
 }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="banda" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#da1409" />
+      <stop offset="0.55" stop-color="#e31c20" />
+      <stop offset="1" stop-color="#bd1016" />
+    </linearGradient>
+  </defs>
+  <path d="M 34 165 A 220 220 0 0 1 446 165 L 390 185 A 160 160 0 0 0 90 185 Z" fill="url(#banda)" />
+  <g fill="#fff" stroke="#1c0b09" stroke-width="4" paint-order="stroke" stroke-linejoin="round"
+    font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="bold" text-anchor="middle">
+    <text transform="translate(78 147) rotate(-60)">D</text>
+    <text transform="translate(97 120) rotate(-50)">I</text>
+    <text transform="translate(120 97) rotate(-40)">C</text>
+    <text transform="translate(147 78) rotate(-30)">E</text>
+    <text transform="translate(176 64) rotate(-20)">N</text>
+    <text transform="translate(208 56) rotate(-10)">S</text>
+    <text transform="translate(240 53)">O</text>
+    <text transform="translate(304 64) rotate(20)">P</text>
+    <text transform="translate(339 81) rotate(32)">O</text>
+    <text transform="translate(370 106) rotate(44)">L</text>
+    <text transform="translate(395 135) rotate(56)">L</text>
+    <text transform="translate(413 170) rotate(68)">O</text>
+  </g>
+</svg>

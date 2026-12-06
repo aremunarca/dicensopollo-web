@@ -1,7 +1,7 @@
 // Datos del local y tipos de la carta. Se usa en el servidor y en el navegador.
 
 export const CONFIG = {
-  nombre: 'Di Censo Pollo',
+  nombre: 'Dicenso Pollo',
   lema: 'El más rico, el más sabroso',
   whatsapp: '56929163138', // número que recibe los pedidos (sin + ni espacios)
   telefonoVisible: '+56 9 2916 3138',
@@ -22,7 +22,7 @@ export const DIRECCION_COMPLETA = `${CONFIG.direccion}, ${CONFIG.comuna}, ${CONF
 export const MAPA_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(`${CONFIG.direccion}, ${CONFIG.comuna}, Chile`)}&output=embed`;
 export const MAPA_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONFIG.nombre}, ${CONFIG.direccion}, ${CONFIG.comuna}`)}`;
 
-export const WA_DEFAULT = '¡Hola Di Censo Pollo! Quiero hacer un pedido 🍗';
+export const WA_DEFAULT = '¡Hola Dicenso Pollo! Quiero hacer un pedido 🍗';
 export const linkWa = (txt: string, telefono: string = CONFIG.whatsapp) => 'https://wa.me/' + telefono + '?text=' + encodeURIComponent(txt);
 
 /** Pesos chilenos: 14000 → "$14.000" */

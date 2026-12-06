@@ -5,11 +5,11 @@ export const ROLES: readonly Rol[] = ['GERENTE', 'LOGISTICA'];
 export const ROL_TEXTO: Record<Rol, string> = { GERENTE: 'Gerente', LOGISTICA: 'Despacho' };
 
 /** Secciones del panel /admin (?vista=…). */
-export type Vista = 'estadisticas' | 'pedidos' | 'productos' | 'carga' | 'usuarios' | 'sucursales';
+export type Vista = 'estadisticas' | 'pedidos' | 'productos' | 'carga' | 'usuarios' | 'sucursales' | 'inicio';
 /** Vistas que puede abrir cada rol (la primera es la de inicio). */
 export function vistasDe(rol: Rol): Vista[] {
   return rol === 'GERENTE'
-    ? ['pedidos', 'estadisticas', 'productos', 'carga', 'usuarios', 'sucursales']
+    ? ['pedidos', 'estadisticas', 'productos', 'carga', 'usuarios', 'sucursales', 'inicio']
     : ['pedidos', 'productos', 'carga'];
 }
 

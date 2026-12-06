@@ -105,7 +105,7 @@ export default function Comanda(props: {
 
         <div className="ticket">
           <div className="ticket__cab">
-            <img src="/marca/logo.webp" alt="" width={56} height={56} />
+            <img src="/marca/logo-dicenso.webp" alt="" width={56} height={56} />
             <div>
               <b>{CONFIG.nombre.toUpperCase()}</b>
               <span>{sucursal ? `${sucursal.direccion} · ${sucursal.comuna}` : `${CONFIG.direccion} · ${CONFIG.comuna}`}</span>

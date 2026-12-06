@@ -1,6 +1,6 @@
-# Di Censo Pollo — carta online y panel
+# Dicenso Pollo — carta online y panel
 
-Carta online con pedidos por WhatsApp para **Di Censo Pollo** (Av. Aviador Bleriot 2241, Quinta Normal),
+Carta online con pedidos por WhatsApp para **Dicenso Pollo** (Av. Aviador Bleriot 2241, Quinta Normal),
 con un panel administrativo igual al de los otros sitios. Usa Next.js 16, Prisma 7 y el MySQL/MariaDB de XAMPP.
 
 ## Puesta en marcha

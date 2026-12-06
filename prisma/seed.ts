@@ -8,6 +8,7 @@ import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import { prisma } from '../src/lib/prisma';
+import { CONTENIDO_INICIO_DEFAULTS } from '../src/lib/inicio-tipos';
 
 type SeedVariante = { codigo: string; nombre: string | null; detalle: string | null; precio: number; actualizarNombre?: boolean };
 type SeedProducto = {
@@ -17,6 +18,10 @@ type SeedProducto = {
 type SeedCarta = { origen: string; extraido: string; categorias: string[]; productos: SeedProducto[] };
 
 async function main() {
+  for (const seccion of CONTENIDO_INICIO_DEFAULTS) {
+    await prisma.contenidoInicio.upsert({ where: { clave: seccion.clave }, create: seccion, update: {} });
+  }
+
   const file = path.join(import.meta.dirname, 'seed-data', 'carta.json');
   const carta = JSON.parse(fs.readFileSync(file, 'utf8')) as SeedCarta;
 
