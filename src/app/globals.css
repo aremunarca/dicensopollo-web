@@ -174,12 +174,18 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
 .plato { position: relative; display: flex; flex-direction: column; background: var(--carbon); border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; transition: border-color .2s, transform .2s; }
 .plato:hover { border-color: rgba(255, 179, 26, .45); }
 .plato__foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--carbon-2); }
+.plato__foto-ampliar { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.plato__foto-ampliar:focus-visible { outline: 3px solid var(--amarillo); outline-offset: -3px; }
 .plato__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .plato:hover .plato__foto img { transform: scale(1.06); }
 .plato__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(18, 12, 10, .65)); pointer-events: none; }
+
 .plato__sinfoto { position: absolute; inset: 0; background: url(/marca/logo-dicenso.webp) center / 44% no-repeat, radial-gradient(circle at 50% 120%, rgba(227, 38, 27, .4), transparent 60%); opacity: .5; }
 .plato__desde { position: absolute; z-index: 1; left: 12px; bottom: 10px; font-size: 12px; color: var(--humo); text-transform: uppercase; letter-spacing: .06em; }
 .plato__desde b { display: block; font-family: var(--f-letrero); font-weight: 400; font-size: 20px; color: var(--amarillo); letter-spacing: 0; }
+.plato__sinfoto { position: absolute; inset: 0; background: url(/marca/logo.webp) center / 44% no-repeat, radial-gradient(circle at 50% 120%, rgba(227, 38, 27, .4), transparent 60%); opacity: .5; }
+.plato__desde { position: absolute; z-index: 2; bottom: 10px; left: 10px; width: fit-content; padding: 3px 5px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 7px; background: rgba(18, 12, 10, .94); font-size: 8px; color: var(--crema); text-transform: uppercase; letter-spacing: .06em; }
+.plato__desde b { display: block; font-family: var(--f-letrero); font-weight: 400; font-size: 12px; color: var(--amarillo); letter-spacing: 0; }
 .plato__sello {
   position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-10deg); padding: 6px 16px; border: 3px solid var(--rojo); border-radius: 8px;
   background: rgba(18, 12, 10, .8); color: var(--rojo); font-family: var(--f-letrero); font-size: 20px; text-transform: uppercase; white-space: nowrap;
@@ -203,6 +209,12 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
 .grilla .plato__foto .btn-agregar:disabled { background: var(--carbon-2); color: var(--tenue); }
 .plato--grande .plato__foto { aspect-ratio: 16 / 11; }
 .plato--grande .plato__nombre { font-size: 1.5rem; }
+.foto-vista { width: min(94vw, 1100px); max-width: none; max-height: 92vh; overflow: hidden; padding: 44px 12px 12px; border: 1px solid var(--linea); border-radius: 16px; background: var(--carbon); color: var(--crema); }
+.foto-vista::backdrop { background: rgba(0, 0, 0, .84); }
+.foto-vista img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(92vh - 100px); object-fit: contain; margin: 0 auto; }
+.foto-vista p { margin: 10px 0 0; text-align: center; font-weight: 700; }
+.foto-vista__cerrar { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 1px solid var(--linea); border-radius: 50%; background: var(--carbon-2); color: var(--crema); cursor: pointer; }
+.foto-vista__cerrar:focus-visible { outline: 3px solid var(--amarillo); }
 
 /* Opciones (chips) */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
