@@ -138,6 +138,7 @@ model ContenidoInicio {
   titulo    String   @default("") @db.VarChar(240)
   subtitulo String   @default("") @db.VarChar(240)
   tamanoTextoAro Int @default(21) @map("tamano_texto_aro")
+  colorFondo String  @default("#f2dfc5") @db.Char(7) @map("color_fondo")
   texto     String   @db.Text
   imagen    String   @default("") @db.VarChar(500)
   alt       String   @default("") @db.VarChar(255)

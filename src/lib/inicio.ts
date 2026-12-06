@@ -11,7 +11,7 @@ export async function listarContenidoInicio(): Promise<ContenidoInicio[]> {
   }) as ContenidoInicio[];
 }
 
-export async function actualizarContenidoInicio(clave: ClaveInicio, campos: Pick<ContenidoInicio, 'etiqueta' | 'titulo' | 'subtitulo' | 'tamanoTextoAro' | 'texto' | 'imagen' | 'alt'>) {
+export async function actualizarContenidoInicio(clave: ClaveInicio, campos: Pick<ContenidoInicio, 'etiqueta' | 'titulo' | 'subtitulo' | 'tamanoTextoAro' | 'colorFondo' | 'texto' | 'imagen' | 'alt'>) {
   const base = CONTENIDO_INICIO_DEFAULTS.find((seccion) => seccion.clave === clave)!;
   return prisma.contenidoInicio.upsert({
     where: { clave },

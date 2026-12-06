@@ -3,7 +3,7 @@ import { SOLO_GERENTE } from '@/lib/auth';
 import { actualizarContenidoInicio } from '@/lib/inicio';
 import { CONTENIDO_INICIO_DEFAULTS, type ClaveInicio } from '@/lib/inicio-tipos';
 
-const MAXIMOS = { etiqueta: 120, titulo: 240, subtitulo: 240, texto: 2000, imagen: 500, alt: 255 } as const;
+const MAXIMOS = { etiqueta: 120, titulo: 240, subtitulo: 240, texto: 2000, imagen: 500, alt: 255, colorFondo: 7 } as const;
 const CAMPOS = Object.keys(MAXIMOS) as (keyof typeof MAXIMOS)[];
 const TAMANO_ARO_MIN = 14;
 const TAMANO_ARO_MAX = 26;
@@ -32,6 +32,7 @@ export async function PATCH(req: Request) {
   if (campos.imagen && (!campos.imagen.startsWith('/') || campos.imagen.startsWith('//'))) {
     return error('La imagen debe ser una ruta local del sitio.');
   }
+  if (!/^#[0-9a-f]{6}$/i.test(campos.colorFondo)) return error('El color de fondo debe ser un hexadecimal válido.');
 
   return manejar(async () => json(await actualizarContenidoInicio(clave as ClaveInicio, { ...campos, tamanoTextoAro })));
 }

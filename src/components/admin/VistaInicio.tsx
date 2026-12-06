@@ -1,25 +1,25 @@
 'use client';
 
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
-import type { ClaveInicio, ContenidoInicio } from '@/lib/inicio-tipos';
+import { estiloColorFondo, type ClaveInicio, type ContenidoInicio } from '@/lib/inicio-tipos';
 import { ApiError, api, jsonInit, subirFoto, Tarjeta, type Toast } from './comun';
 import EditorFoto from './EditorFoto';
 
 type FotoPreparada = { blob: Blob; url: string };
-type CampoInicio = { etiqueta?: string; titulo?: string; tituloAyuda?: string; subtitulo?: string; tamanoTextoAro?: string; texto?: string; multilinea?: boolean; ayuda?: string; imagen?: boolean; alt?: boolean };
+type CampoInicio = { etiqueta?: string; titulo?: string; tituloAyuda?: string; subtitulo?: string; tamanoTextoAro?: string; colorFondo?: string; texto?: string; multilinea?: boolean; ayuda?: string; imagen?: boolean; alt?: boolean };
 
 const CAMPOS: Record<ClaveInicio, CampoInicio> = {
-  hero: { etiqueta: 'Primera línea del título', titulo: 'Segunda línea del título', subtitulo: 'Texto que gira alrededor de la imagen', tamanoTextoAro: 'Tamaño del texto circular', texto: 'Descripción', imagen: true, alt: true },
-  ticker: { texto: 'Especialidades', multilinea: true, ayuda: 'Escribe una especialidad por línea. Se repiten en la cinta animada.' },
-  favoritos: { etiqueta: 'Texto pequeño', titulo: 'Título de la sección' },
-  carta: { etiqueta: 'Texto pequeño', titulo: 'Título de la sección' },
-  pasos: { etiqueta: 'Texto pequeño', titulo: 'Título de la sección' },
-  'paso-1': { titulo: 'Título del paso', texto: 'Descripción' },
-  'paso-2': { titulo: 'Título del paso', texto: 'Descripción' },
-  'paso-3': { titulo: 'Título del paso', texto: 'Descripción' },
-  local: { etiqueta: 'Texto pequeño', titulo: 'Título (usa {sucursal})', tituloAyuda: 'El nombre se reemplaza automáticamente según la sucursal seleccionada.', texto: 'Descripción', imagen: true, alt: true },
+  hero: { etiqueta: 'Título principal', titulo: 'Frase bajo el título', subtitulo: 'Texto que gira alrededor de la imagen', tamanoTextoAro: 'Tamaño del texto circular', colorFondo: 'Color de fondo de la portada', texto: 'Descripción', imagen: true, alt: true },
+  ticker: { colorFondo: 'Color de la cinta', texto: 'Especialidades', multilinea: true, ayuda: 'Escribe una especialidad por línea. Se repiten en la cinta animada.' },
+  favoritos: { etiqueta: 'Texto pequeño', titulo: 'Título de la sección', colorFondo: 'Color de fondo de favoritos' },
+  carta: { etiqueta: 'Texto pequeño', titulo: 'Título de la sección', colorFondo: 'Color de fondo de la carta' },
+  pasos: { etiqueta: 'Texto pequeño', titulo: 'Título de la sección', colorFondo: 'Color de fondo de la sección' },
+  'paso-1': { titulo: 'Título del paso', texto: 'Descripción', colorFondo: 'Color de la tarjeta' },
+  'paso-2': { titulo: 'Título del paso', texto: 'Descripción', colorFondo: 'Color de la tarjeta' },
+  'paso-3': { titulo: 'Título del paso', texto: 'Descripción', colorFondo: 'Color de la tarjeta' },
+  local: { etiqueta: 'Texto pequeño', titulo: 'Título (usa {sucursal})', tituloAyuda: 'El nombre se reemplaza automáticamente según la sucursal seleccionada.', texto: 'Descripción', imagen: true, alt: true, colorFondo: 'Color de fondo de la sección' },
   marca: { imagen: true, alt: true },
-  pie: { texto: 'Frase bajo el nombre del local' },
+  pie: { texto: 'Frase bajo el nombre del local', colorFondo: 'Color de fondo del pie' },
 };
 
 function SelectorImagen({ imagen, alt, maxKB, disabled, onCambiar, onAlt }: {
@@ -151,6 +151,13 @@ export default function VistaInicio({ contenido, maxKB, toast, onSesionVencida }
                   onChange={(e) => cambiarTamanoTextoAro(Number(e.target.value))} /><output>{actual.tamanoTextoAro}px</output></span>
                 <small className="adm-ayuda">Ajusta el tamaño sin que el texto se salga del aro.</small>
               </label>}
+              {definicion.colorFondo && <label className="adm-campo adm-inicio__color">{definicion.colorFondo}
+                <span className="adm-inicio__color-valor">
+                  <input type="color" value={actual.colorFondo} disabled={ocupado} onChange={(e) => cambiar('colorFondo', e.target.value)} />
+                  <output>{actual.colorFondo.toUpperCase()}</output>
+                </span>
+                <small className="adm-ayuda">El texto cambia automáticamente a un tono legible.</small>
+              </label>}
               {definicion.texto && <label className="adm-campo">{definicion.texto}
                 {definicion.multilinea
                   ? <textarea className="adm-input" rows={8} maxLength={2000} value={actual.texto} disabled={ocupado} onChange={(e) => cambiar('texto', e.target.value)} />
@@ -161,12 +168,12 @@ export default function VistaInicio({ contenido, maxKB, toast, onSesionVencida }
                 onCambiar={cambiarFoto} onAlt={(alt) => cambiar('alt', alt)} />}
             </div>
 
-            <aside className="adm-inicio__preview" aria-label="Vista previa del contenido">
+            <aside className="adm-inicio__preview" style={estiloColorFondo(actual.colorFondo)} aria-label="Vista previa del contenido">
               <p>Vista previa</p>
               {actual.imagen && <img src={actual.imagen} alt="" />}
               {clave === 'hero' && actual.subtitulo && <p className="adm-inicio__preview-arco" style={{ fontSize: `${actual.tamanoTextoAro}px` }}>{actual.subtitulo}</p>}
               {clave === 'hero' ? (
-                <h3>{actual.etiqueta}<strong>{actual.titulo}</strong></h3>
+                <><h3>{actual.etiqueta}</h3><p className="adm-inicio__preview-lema">{actual.titulo}</p></>
               ) : (
                 <>{actual.etiqueta && <small>{actual.etiqueta}</small>}{actual.titulo && <h3>{actual.titulo.replaceAll('{sucursal}', 'Sucursal Centro')}</h3>}</>
               )}

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CONFIG, DIRECCION_COMPLETA, MAPA_EMBED, MAPA_LINK, WA_DEFAULT, fmt, linkWa, type ProductoCarta } from '@/lib/config';
 import { norm } from '@/lib/texto';
 import type { SucursalPublica } from '@/lib/admin-tipos';
-import { contenidoInicioPorClave, type ContenidoInicio } from '@/lib/inicio-tipos';
+import { contenidoInicioPorClave, estiloColorFondo, type ContenidoInicio } from '@/lib/inicio-tipos';
 import Tarjeta from './Tarjeta';
 import Comanda, { type Linea } from './Comanda';
 
@@ -212,30 +212,30 @@ export default function Tienda({ productos, sucursales, contenido }: { productos
 
       <main id="inicio">
         {/* ---------- Portada ---------- */}
-        <section className="hero" aria-labelledby="t-hero">
+        <section className="hero" style={estiloColorFondo(secciones.hero.colorFondo)} aria-labelledby="t-hero">
           <div className="hero__chispas" aria-hidden="true">
             {CHISPAS.map((c, i) => <i key={i} style={{ left: `${c.x}%`, animationDelay: `${c.d}s`, animationDuration: `${c.t}s`, width: c.s, height: c.s }} />)}
           </div>
           <div className="wrap hero__in">
-            <div className="hero__txt">
-              <h1 id="t-hero" className="hero__titulo">
-                <span>{secciones.hero.etiqueta}</span>
-                <span className="fuego">{secciones.hero.titulo}</span>
-              </h1>
-              <p className="hero__lead">
-                {secciones.hero.texto}
-              </p>
-              <div className="hero__cta">
-                <a className="btn btn-fuego" href="#carta">Armar mi pedido</a>
-                <a className="btn btn-borde" href={linkWa(WA_DEFAULT, telefonoSucursal)} target="_blank" rel="noopener noreferrer"><IconoWa /> Pedir por WhatsApp</a>
+            <div className="hero__copy">
+              <div className="hero__encabezado">
+                <h1 id="t-hero" className="hero__titulo">{secciones.hero.etiqueta}</h1>
+                <p className="hero__lema">{secciones.hero.titulo}</p>
               </div>
-              <ul className="hero__datos">
-                <li><b>Delivery</b> y retiro en el local</li>
-                <li><b>{productos.length}</b> platos en la carta</li>
-              </ul>
+              <div className="hero__txt">
+                <p className="hero__lead">{secciones.hero.texto}</p>
+                <div className="hero__cta">
+                  <a className="btn btn-fuego" href="#carta">Armar mi pedido</a>
+                  <a className="btn btn-borde" href={linkWa(WA_DEFAULT, telefonoSucursal)} target="_blank" rel="noopener noreferrer"><IconoWa /> Pedir por WhatsApp</a>
+                </div>
+                <ul className="hero__datos">
+                  <li><b>Delivery</b> y retiro en el local</li>
+                  <li><b>{productos.length}</b> platos en la carta</li>
+                </ul>
+              </div>
             </div>
             <div className="hero__plato">
-              <svg className="hero__anillo" viewBox="0 0 400 400" aria-hidden="true">
+              <svg className="hero__anillo" viewBox="0 0 400 400">
                 <defs><path id="anillo" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0" /></defs>
                 <text style={{ fontSize: `${secciones.hero.tamanoTextoAro}px` }}><textPath href="#anillo">{secciones.hero.subtitulo}</textPath></text>
               </svg>
@@ -250,7 +250,7 @@ export default function Tienda({ productos, sucursales, contenido }: { productos
           </div>
         </section>
 
-        {especialidades.length > 0 && <div className="ticker" aria-hidden="true">
+        {especialidades.length > 0 && <div className="ticker" style={estiloColorFondo(secciones.ticker.colorFondo)} aria-hidden="true">
           <div className="ticker__pista">
             {[0, 1].map((k) => <span key={k}>{especialidades.map((t, i) => <span key={`${i}-${t}`}>{t}<i>✦</i></span>)}</span>)}
           </div>
@@ -258,7 +258,7 @@ export default function Tienda({ productos, sucursales, contenido }: { productos
 
         {/* ---------- Favoritos ---------- */}
         {destacados.length > 0 && (
-          <section className="seccion favoritos" id="favoritos" aria-labelledby="t-fav">
+          <section className="seccion favoritos" style={estiloColorFondo(secciones.favoritos.colorFondo)} id="favoritos" aria-labelledby="t-fav">
             <div className="wrap">
               <div className="titulo-sec">
                 <p className="eyebrow">{secciones.favoritos.etiqueta}</p>
@@ -272,7 +272,7 @@ export default function Tienda({ productos, sucursales, contenido }: { productos
         )}
 
         {/* ---------- Carta ---------- */}
-        <section className="seccion carta" id="carta" aria-labelledby="t-carta">
+        <section className="seccion carta" style={estiloColorFondo(secciones.carta.colorFondo)} id="carta" aria-labelledby="t-carta">
           <div className="wrap">
             <div className="titulo-sec titulo-sec--fila">
               <div>
@@ -312,19 +312,19 @@ export default function Tienda({ productos, sucursales, contenido }: { productos
         </section>
 
         {/* ---------- Cómo pedir ---------- */}
-        <section className="seccion pasos" aria-labelledby="t-pasos">
+        <section className="seccion pasos" style={estiloColorFondo(secciones.pasos.colorFondo)} aria-labelledby="t-pasos">
           <div className="wrap">
             <div className="titulo-sec"><p className="eyebrow">{secciones.pasos.etiqueta}</p><h2 id="t-pasos">{secciones.pasos.titulo}</h2></div>
             <ol className="pasos__lista">
               {(['paso-1', 'paso-2', 'paso-3'] as const).map((clave, i) => (
-                <li key={clave}><b>{i + 1}</b><h3>{secciones[clave].titulo}</h3><p>{secciones[clave].texto}</p></li>
+                <li key={clave} style={estiloColorFondo(secciones[clave].colorFondo)}><b>{i + 1}</b><h3>{secciones[clave].titulo}</h3><p>{secciones[clave].texto}</p></li>
               ))}
             </ol>
           </div>
         </section>
 
         {/* ---------- El local ---------- */}
-        <section className="seccion local" id="local" aria-labelledby="t-local">
+        <section className="seccion local" style={estiloColorFondo(secciones.local.colorFondo)} id="local" aria-labelledby="t-local">
           <div className="wrap local__in">
             <div className="local__foto"><img src={sucursalSeleccionada?.imagen || secciones.local.imagen || '/marca/local.webp'} alt={secciones.local.alt.replace('{sucursal}', sucursalSeleccionada?.nombre ?? CONFIG.nombre)} width={1000} height={979} loading="lazy" /></div>
             <div className="local__info">
@@ -346,7 +346,7 @@ export default function Tienda({ productos, sucursales, contenido }: { productos
         </section>
       </main>
 
-      <footer className="pie">
+      <footer className="pie" style={estiloColorFondo(secciones.pie.colorFondo)}>
         <div className="wrap pie__in">
           <div className="pie__marca">
             <img src={secciones.marca.imagen || '/marca/logo-dicenso.webp'} alt={secciones.marca.alt} width={64} height={64} loading="lazy" />
